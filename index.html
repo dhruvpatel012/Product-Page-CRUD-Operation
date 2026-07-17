@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stockroom - Product Manager</title>
+
+    <!-- ---------- Fonts ---------- -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- ---------- Icon libraries (Remix Icon + Font Awesome) ---------- -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+    <!--  HEADER  -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <span class="brand-mark"><i class="ri-price-tag-3-fill"></i></span>
+                <div class="brand-text">
+                    <h1>Stockroom</h1>
+                    <p>a clean record of your store's catalog</p>
+                </div>
+            </div>
+            <div class="header-count">
+                <span id="productCount">0</span>
+                <small>items logged</small>
+            </div>
+        </div>
+    </header>
+
+    <!--  MAIN LAYOUT  -->
+    <main class="layout">
+
+        <!-- ---------- Left: Add / Edit product form  ---------- -->
+        <section class="form-panel">
+            <div class="index-card">
+                <div class="card-punch"></div>
+                <p class="card-eyebrow" id="formEyebrow">New Entry</p>
+                <h2 id="formTitle">Log a product</h2>
+
+                <form id="productForm" novalidate>
+                    <div class="field">
+                        <label for="titleInput">Title</label>
+                        <input type="text" id="titleInput" placeholder="e.g. Ceramic Mug" autocomplete="off">
+                    </div>
+
+                    <div class="field">
+                        <label for="priceInput">Price (₹)</label>
+                        <input type="number" id="priceInput" placeholder="0.00" min="0" step="0.01" autocomplete="off">
+                    </div>
+
+                    <div class="field">
+                        <label for="imageInput">Image URL</label>
+                        <input type="text" id="imageInput" placeholder="https://…" autocomplete="off">
+                    </div>
+
+                    <div class="field">
+                        <label for="categoryInput">Category</label>
+                        <select id="categoryInput">
+                            <option value="">Choose a category</option>
+                            <option value="Kitchen">Kitchen</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Apparel">Apparel</option>
+                            <option value="Stationery">Stationery</option>
+                            <option value="Home">Home</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <p class="form-error" id="formError"></p>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <i class="ri-add-line"></i> Add to shelf
+                        </button>
+                        <button type="button" class="btn btn-ghost" id="cancelEditBtn" hidden>
+                            <i class="ri-close-line"></i> Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ---------- Right: Toolbar + Product grid ---------- -->
+        <section class="catalog-panel">
+
+            <!-- ---------- Toolbar: search / sort / filter ---------- -->
+            <div class="toolbar">
+                <div class="search-box">
+                    <i class="ri-search-line"></i>
+                    <input type="text" id="searchInput" placeholder="Search by title…">
+                </div>
+
+                <div class="toolbar-controls">
+                    <select id="sortSelect" class="control-select">
+                        <option value="">Sort by price</option>
+                        <option value="low-high">Price: Low to High</option>
+                        <option value="high-low">Price: High to Low</option>
+                    </select>
+
+                    <select id="filterSelect" class="control-select">
+                        <option value="">All categories</option>
+                        <option value="Kitchen">Kitchen</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Apparel">Apparel</option>
+                        <option value="Stationery">Stationery</option>
+                        <option value="Home">Home</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- ---------- Product grid ---------- -->
+            <div class="product-grid" id="productGrid">
+                <!-- product tag-cards are injected here by JS -->
+            </div>
+
+            <!-- ---------- Empty state ---------- -->
+            <div class="empty-state" id="emptyState" hidden>
+                <i class="ri-inbox-2-line"></i>
+                <h3>The shelf is empty</h3>
+                <p>Log your first product using the form on the left.</p>
+            </div>
+        </section>
+    </main>
+
+    <!--  Toast notification  -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
